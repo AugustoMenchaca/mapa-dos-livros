@@ -1,0 +1,121 @@
+.recent-searches {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px;
+  background: rgba(22, 17, 14, 0.4);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  animation: recentFadeIn 0.4s ease-out;
+}
+
+@keyframes recentFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.recent-searches-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.recent-searches-header h4 {
+  font-family: var(--f-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--c-text-muted);
+  background: none;
+  -webkit-text-fill-color: initial;
+  background-clip: initial;
+}
+
+.clear-history-btn {
+  background: transparent;
+  border: none;
+  color: var(--c-text-muted);
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: var(--f-body);
+}
+
+.clear-history-btn:hover {
+  color: var(--c-accent);
+}
+
+.recent-searches-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.recent-search-tag-btn {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(212, 175, 55, 0.15);
+  border-radius: var(--radius-sm);
+  color: var(--c-text-muted);
+  font-family: var(--f-body);
+  font-size: 0.82rem;
+  font-weight: 400;
+  padding: 6px 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.recent-search-tag-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: var(--radius-sm);
+  padding: 1px;
+  background: var(--gradient-accent);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.recent-search-tag-btn:hover {
+  background: rgba(212, 175, 55, 0.08);
+  border-color: var(--c-accent);
+  color: var(--c-text);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(212, 175, 55, 0.15);
+}
+
+.recent-search-tag-btn:hover::before {
+  opacity: 1;
+}
+
+.recent-search-icon {
+  font-size: 0.75rem;
+  opacity: 0.6;
+}
+
+.recent-search-text {
+  max-width: 130px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

@@ -1,0 +1,712 @@
+/* ==========================================================================
+   ARQUITETURA DE LAYOUT FLUIDO & COMPONENTES FLUTUANTES
+   ========================================================================== */
+
+:root {
+  --transition-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-normal: 0.4s;
+  --duration-fast: 0.25s;
+}
+
+.app {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background-color: var(--c-bg);
+  position: relative;
+}
+
+/* Technical grid overlay spanning the entire viewport above the map, but below UI panels */
+.app::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    linear-gradient(rgba(212, 175, 55, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(212, 175, 55, 0.02) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+  z-index: 11;
+  transition: background-image 0.5s ease;
+}
+
+/* Glassmorphic glow orbs that animate gently behind panels */
+.glow-orb {
+  position: absolute;
+  width: min(450px, 40vw);
+  height: min(450px, 40vw);
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--c-orb-primary) 0%, var(--c-orb-secondary) 50%, transparent 70%);
+  filter: blur(60px);
+  pointer-events: none;
+  z-index: 12;
+  mix-blend-mode: screen;
+  transition: background 0.5s ease;
+}
+
+.glow-orb-1 {
+  top: 5%;
+  left: 10%;
+  animation: float-orb-slow 20s infinite ease-in-out alternate;
+}
+
+.glow-orb-2 {
+  bottom: 10%;
+  right: 20%;
+  animation: float-orb-slow 25s infinite ease-in-out alternate-reverse;
+}
+
+@keyframes float-orb-slow {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(30px, -30px) scale(1.1); }
+  100% { transform: translate(-10px, 10px) scale(0.95); }
+}
+
+.map-area {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 10;
+}
+
+/* ==========================================================================
+   APP HEADER FLOATING (BARRA SUPERIOR DE PESQUISA)
+   ========================================================================== */
+.app-header-floating {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  width: 540px;
+  height: 68px;
+  background: var(--c-surface);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-xl);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 24px;
+  box-shadow: var(--shadow-float);
+  z-index: 1000;
+  transition: all 0.3s ease;
+}
+
+.app-header-floating:hover {
+  border-color: var(--c-border-hover);
+  box-shadow: var(--shadow-float), 0 0 25px rgba(212, 175, 55, 0.12);
+}
+
+[data-theme='light'] .app-header-floating:hover {
+  border-color: rgba(37, 99, 235, 0.25);
+  box-shadow: var(--shadow-float), 0 0 25px rgba(37, 99, 235, 0.08);
+}
+
+.logo-clickable {
+  font-family: var(--f-heading) !important;
+  font-size: 1.25rem !important;
+  font-weight: 800 !important;
+  color: var(--c-text) !important;
+  background: none !important;
+  -webkit-background-clip: initial !important;
+  -webkit-text-fill-color: initial !important;
+  background-clip: initial !important;
+  margin: 0 !important;
+  white-space: nowrap;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: transform var(--duration-fast) var(--transition-smooth), opacity var(--duration-fast) ease;
+  user-select: none;
+}
+
+.logo-clickable:hover {
+  transform: scale(1.03);
+  opacity: 0.95;
+}
+
+.logo-clickable:active {
+  transform: scale(0.97);
+}
+
+.vertical-divider {
+  width: 1px;
+  height: 28px;
+  background: var(--c-border);
+  flex-shrink: 0;
+}
+
+.app-header-floating .search-bar-container {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ==========================================================================
+   WELCOME FLOATING CONTAINER (TELA INICIAL UNIFICADA)
+   ========================================================================== */
+.welcome-floating-container {
+  position: absolute;
+  top: 108px;
+  left: 24px;
+  width: 540px;
+  background: var(--c-surface);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-xl);
+  padding: 24px;
+  box-shadow: var(--shadow-float);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  z-index: 900;
+  animation: slideDownSlow 0.4s var(--transition-smooth) both;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.welcome-floating-container:hover {
+  border-color: var(--c-border-hover);
+  box-shadow: var(--shadow-float), 0 0 25px rgba(212, 175, 55, 0.08);
+}
+
+[data-theme='light'] .welcome-floating-container:hover {
+  border-color: rgba(37, 99, 235, 0.15);
+  box-shadow: var(--shadow-float), 0 0 25px rgba(37, 99, 235, 0.04);
+}
+
+@keyframes slideDownSlow {
+  from { opacity: 0; transform: translateY(-12px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.welcome-intro-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.welcome-intro-card h3 {
+  font-size: 1.2rem;
+  font-family: var(--f-heading);
+  font-weight: 800;
+  margin: 0;
+}
+
+.welcome-intro-card p {
+  color: var(--c-text-muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+.floating-quick-suggestions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-top: 1px solid var(--c-border);
+  padding-top: 16px;
+}
+
+.suggestions-title {
+  font-size: 0.85rem;
+  font-family: var(--f-body);
+  font-weight: 600;
+  color: var(--c-text);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.suggestion-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.suggestion-tag-btn {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-sm);
+  color: var(--c-text-muted);
+  font-family: var(--f-body);
+  font-size: 0.82rem;
+  font-weight: 500;
+  padding: 6px 12px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.suggestion-tag-btn:hover {
+  background: rgba(212, 175, 55, 0.1);
+  border-color: var(--c-accent);
+  color: var(--c-text);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(212, 175, 55, 0.15);
+}
+
+[data-theme='light'] .suggestion-tag-btn {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.08);
+}
+
+[data-theme='light'] .suggestion-tag-btn:hover {
+  background: rgba(37, 99, 235, 0.05);
+  border-color: #2563eb;
+  color: #2563eb;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.08);
+}
+
+.floating-recent-searches {
+  border-top: 1px solid var(--c-border);
+  padding-top: 16px;
+}
+
+/* Re-styling the nested RecentSearches element inside floating welcome container */
+.floating-recent-searches .recent-searches {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+  gap: 8px !important;
+}
+
+
+/* ==========================================================================
+   FLOATING ERROR CONTAINER
+   ========================================================================= */
+.floating-error-container {
+  position: absolute;
+  top: 108px;
+  left: 24px;
+  width: 540px;
+  z-index: 1100;
+  pointer-events: auto;
+}
+
+/* ==========================================================================
+   FLOATING DETAIL CONTAINER (FICHA DO LIVRO SELECIONADO À ESQUERDA)
+   ========================================================================== */
+.floating-detail-container {
+  position: absolute;
+  top: 108px;
+  left: 24px;
+  width: 440px;
+  max-height: calc(100vh - 140px);
+  overflow-y: auto;
+  background: var(--c-surface);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-xl);
+  padding: 24px;
+  box-shadow: var(--shadow-float);
+  z-index: 950;
+  animation: slideInLeft 0.4s var(--transition-smooth) both;
+  transition: all 0.3s ease;
+}
+
+.floating-detail-container:hover {
+  border-color: var(--c-border-hover);
+  box-shadow: var(--shadow-float), 0 0 25px rgba(212, 175, 55, 0.1);
+}
+
+[data-theme='light'] .floating-detail-container:hover {
+  border-color: rgba(37, 99, 235, 0.15);
+  box-shadow: var(--shadow-float), 0 0 25px rgba(37, 99, 235, 0.05);
+}
+
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-20px) scale(0.98); }
+  to { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+/* ==========================================================================
+   BOTTOM DRAWER PANEL (CARROSSEL DE RESULTADOS NO RODAPÉ)
+   ========================================================================== */
+.bottom-drawer-panel {
+  position: absolute;
+  bottom: 24px;
+  left: 24px;
+  right: 24px;
+  background: var(--c-surface);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-xl);
+  padding: 20px 24px;
+  box-shadow: var(--shadow-float);
+  z-index: 900;
+  animation: slideUpDrawer 0.4s var(--transition-smooth) both;
+  overflow: hidden;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.bottom-drawer-panel:hover {
+  border-color: var(--c-border-hover);
+  box-shadow: var(--shadow-float), 0 0 25px rgba(212, 175, 55, 0.1);
+}
+
+[data-theme='light'] .bottom-drawer-panel:hover {
+  border-color: rgba(37, 99, 235, 0.15);
+  box-shadow: var(--shadow-float), 0 0 25px rgba(37, 99, 235, 0.05);
+}
+
+@keyframes slideUpDrawer {
+  from { opacity: 0; transform: translateY(20px) scale(0.99); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Re-orienting BookList for Horizontal Carousel inside Bottom Drawer */
+.bottom-drawer-panel .book-list {
+  gap: 12px;
+}
+
+.bottom-drawer-panel .book-list-header {
+  margin-bottom: 4px;
+}
+
+/* Horizontal alignment of filters next to book list header */
+.bottom-drawer-panel .book-list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.bottom-drawer-panel .book-filters {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  display: flex;
+  gap: 16px;
+}
+
+.bottom-drawer-panel .book-filters .filter-select-wrapper {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+
+.bottom-drawer-panel .book-filters .filter-label {
+  white-space: nowrap;
+}
+
+.bottom-drawer-panel .book-filters .filter-select {
+  width: auto;
+  min-width: 160px;
+}
+
+.bottom-drawer-panel .book-list-results {
+  flex-direction: row !important;
+  overflow-x: auto !important;
+  padding: 8px 0;
+  gap: 16px;
+  scroll-behavior: smooth;
+}
+
+.bottom-drawer-panel .book-list-results li {
+  flex-shrink: 0;
+}
+
+.bottom-drawer-panel .book-card {
+  width: 320px !important;
+  flex-shrink: 0 !important;
+}
+
+/* Favorites Tab inside bottom drawer layout overrides */
+.bottom-drawer-panel .favorites-tab-content {
+  gap: 12px;
+}
+
+.bottom-drawer-panel .favorites-tab-header {
+  border-bottom-color: var(--c-border);
+  padding-bottom: 8px;
+}
+
+.bottom-drawer-panel .favorites-list {
+  flex-direction: row !important;
+  overflow-x: auto !important;
+  padding: 8px 0;
+  gap: 16px;
+}
+
+.bottom-drawer-panel .favorites-empty-state {
+  padding: 24px;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+
+.bottom-drawer-panel .empty-state-icon {
+  font-size: 32px;
+}
+
+.bottom-drawer-panel .favorites-empty-state h4 {
+  margin-bottom: 4px;
+}
+
+.bottom-drawer-panel .favorites-empty-state p {
+  font-size: 0.85rem;
+}
+
+/* ==========================================================================
+   BOTTOM COUNTRIES PANEL (CENTRALIZADO NO INFERIOR DIREITO)
+   ========================================================================== */
+.bottom-countries-panel {
+  position: absolute;
+  bottom: 24px;
+  left: 488px; /* Safe space to the right of the Left Detail Card */
+  right: 24px;
+  background: var(--c-surface);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-float);
+  overflow: hidden;
+  z-index: 850;
+  animation: slideUpDrawer 0.4s var(--transition-smooth) both;
+  transition: all 0.3s ease;
+}
+
+.bottom-countries-panel:hover {
+  border-color: var(--c-border-hover);
+  box-shadow: var(--shadow-float), 0 0 25px rgba(212, 175, 55, 0.1);
+}
+
+[data-theme='light'] .bottom-countries-panel:hover {
+  border-color: rgba(37, 99, 235, 0.15);
+  box-shadow: var(--shadow-float), 0 0 25px rgba(37, 99, 235, 0.05);
+}
+
+/* Mobile drag handle container (hidden by default on desktop) */
+.drag-handle-container {
+  display: none;
+}
+
+/* Adjusting Zoom controls and Leaflet layout */
+.leaflet-control-zoom {
+  margin-top: 80px !important; /* Push down zoom to avoid theme toggle overlap */
+  margin-right: 24px !important;
+}
+
+/* ==========================================================================
+   RESPONSIVIDADE: MOBILE E TABLET
+   ========================================================================== */
+
+/* TABLET LAYOUT: (600px a 1024px) */
+@media (min-width: 601px) and (max-width: 1024px) {
+  .app-header-floating {
+    width: 420px;
+  }
+  .welcome-floating-container {
+    width: 420px;
+  }
+  .floating-detail-container {
+    width: 380px;
+  }
+  .bottom-countries-panel {
+    left: 424px;
+  }
+}
+
+/* MOBILE LAYOUT: (max-width: 600px) */
+@media (max-width: 600px) {
+  /* Drag handle visible only on mobile bottom sheets */
+  .drag-handle-container {
+    display: flex;
+    width: 100%;
+    padding: 10px 0 6px;
+    cursor: grab;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    z-index: 100;
+  }
+  
+  .drag-handle {
+    width: 40px;
+    height: 4px;
+    background-color: var(--c-border);
+    border-radius: 2px;
+  }
+
+  /* Header becomes full width on top */
+  .app-header-floating {
+    top: 16px;
+    left: 16px;
+    right: 16px;
+    width: auto;
+    height: auto;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 12px 16px;
+    gap: 10px;
+    border-radius: var(--radius-lg);
+  }
+
+  .vertical-divider {
+    display: none;
+  }
+
+  .logo-clickable {
+    justify-content: center;
+    font-size: 1.15rem !important;
+  }
+
+  /* Welcome container slides down more */
+  .welcome-floating-container {
+    top: 148px;
+    left: 16px;
+    right: 16px;
+    width: auto;
+    border-radius: var(--radius-lg);
+    max-height: calc(100vh - 180px);
+    overflow-y: auto;
+  }
+
+  /* Floating controls relocated to avoid header collisions */
+  .map-control-deck {
+    top: 88px;
+    right: 16px;
+    width: 38px;
+    border-radius: var(--radius-md);
+  }
+
+  .deck-btn {
+    width: 36px;
+    height: 36px;
+  }
+  
+  .deck-icon {
+    width: 16px;
+    height: 16px;
+  }
+
+  /* Error container reposition */
+  .floating-error-container {
+    top: 148px;
+    left: 16px;
+    right: 16px;
+    width: auto;
+  }
+
+  /* Detail container becomes a full bottom sheet on mobile */
+  .floating-detail-container {
+    position: fixed;
+    top: auto;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100vw;
+    height: 85vh;
+    max-height: 85vh;
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    border: none;
+    border-top: 1px solid var(--c-border);
+    z-index: 1100;
+    padding: 20px;
+    animation: slideUpMobile 0.4s var(--transition-smooth) both;
+  }
+
+  /* Bottom Results/Favorites Drawer becomes a Bottom Sheet */
+  .bottom-drawer-panel {
+    position: fixed;
+    top: auto;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100vw;
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    border: none;
+    border-top: 1px solid var(--c-border);
+    z-index: 1050;
+    padding: 16px 20px 24px;
+    transition: height var(--duration-normal) var(--transition-smooth);
+  }
+
+  /* Dynamic heights of the bottom sheet based on parent state class */
+  .sheet-state-peek .bottom-drawer-panel {
+    height: 80px;
+  }
+  
+  .sheet-state-half .bottom-drawer-panel {
+    height: 50vh;
+  }
+  
+  .sheet-state-full .bottom-drawer-panel {
+    height: 88vh;
+  }
+
+  /* Scroll scrollbar hidden for horizontal mobile lists to look cleaner */
+  .bottom-drawer-panel .book-list-results,
+  .bottom-drawer-panel .favorites-list {
+    padding-bottom: 12px;
+  }
+
+  /* Make filters column stack on mobile for spacing */
+  .bottom-drawer-panel .book-list-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .bottom-drawer-panel .book-filters {
+    flex-direction: column;
+    width: 100%;
+    gap: 8px;
+  }
+
+  .bottom-drawer-panel .book-filters .filter-select-wrapper {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .bottom-drawer-panel .book-filters .filter-select {
+    width: 60%;
+    min-width: 0;
+  }
+
+  /* Bottom countries list position shifts above the bottom drawer peek/half */
+  .bottom-countries-panel {
+    left: 16px;
+    right: 16px;
+    border-radius: var(--radius-lg);
+    z-index: 800;
+    transition: bottom var(--duration-normal) var(--transition-smooth);
+  }
+
+  .sheet-state-peek .bottom-countries-panel {
+    bottom: 96px;
+  }
+
+  .sheet-state-half .bottom-countries-panel {
+    bottom: calc(50vh + 16px);
+  }
+
+  .sheet-state-full .bottom-countries-panel {
+    bottom: calc(88vh + 16px);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* Hide Leaflet zoom controls on mobile to keep space clean */
+  .leaflet-control-zoom {
+    display: none !important;
+  }
+}
+
+@keyframes slideUpMobile {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}

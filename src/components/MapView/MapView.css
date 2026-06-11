@@ -1,0 +1,324 @@
+.map-view { position: relative; width: 100%; height: 100%; }
+
+.leaflet-container { background: var(--leaflet-map-bg) !important; font-family: var(--f-body); }
+.leaflet-popup-content-wrapper { background: var(--c-surface) !important; backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); color: var(--c-text) !important; border-radius: var(--radius-md) !important; border: 1px solid var(--c-border) !important; box-shadow: var(--shadow-float) !important; }
+.leaflet-popup-tip { background: var(--c-surface) !important; backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); border-top: 1px solid var(--c-border); border-left: 1px solid var(--c-border); }
+.popup-content { display: flex; flex-direction: column; gap: 8px; padding: 4px 0; }
+.popup-flag { width: 40px; border-radius: 4px; box-shadow: 0 4px 12px rgba(0,0,0,0.5); margin-bottom: 4px; }
+.popup-name { font-family: var(--f-heading); font-size: 1.1rem; background: var(--gradient-accent); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 800; line-height: 1.2; margin: 0; }
+.popup-info { font-size: 0.85rem; color: var(--c-text-muted); font-weight: 300; }
+
+.leaflet-control-zoom { border: 1px solid var(--c-border) !important; border-radius: var(--radius-md) !important; overflow: hidden; box-shadow: var(--shadow-base) !important; margin-top: 24px !important; margin-right: 24px !important; backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); background: transparent !important; }
+.leaflet-control-zoom a { background: var(--c-surface) !important; color: var(--c-text) !important; border-color: var(--c-border) !important; transition: all 0.3s ease; }
+.leaflet-control-zoom a:hover { background: var(--c-surface-hover) !important; color: var(--c-accent) !important; box-shadow: var(--gradient-glow); }
+
+/* Custom Flag Icon for Markers via DivIcon */
+.custom-flag-marker-div {
+  background: transparent !important;
+  border: none !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+}
+
+.custom-flag-marker-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 28px;
+}
+
+.pulse-ring {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 6px;
+  border: 1px solid var(--c-accent);
+  box-shadow: 0 0 6px var(--c-accent);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Subtle pulse for inactive markers */
+.pulse-ring.ring-1 {
+  animation: marker-pulse 2.2s infinite ease-out;
+}
+
+/* Secondary rings hidden by default for performance and minimalism */
+.pulse-ring.ring-2,
+.pulse-ring.ring-3 {
+  display: none;
+}
+
+/* Display secondary rings only on active marker */
+.custom-flag-marker-container.is-active .pulse-ring.ring-2,
+.custom-flag-marker-container.is-active .pulse-ring.ring-3 {
+  display: block;
+}
+
+/* Golden theme rings for the active country marker */
+.custom-flag-marker-container.is-active .pulse-ring {
+  border-color: #f7df8b;
+  box-shadow: 0 0 14px rgba(247, 223, 139, 0.6);
+}
+
+/* Darker gold/amber rings under light theme for high visibility on light grey map */
+[data-theme='light'] .custom-flag-marker-container.is-active .pulse-ring {
+  border-color: #2563eb;
+  box-shadow: 0 0 16px rgba(37, 99, 235, 0.6);
+}
+
+/* Staggered concentric ripple animations */
+.custom-flag-marker-container.is-active .ring-1 {
+  animation: marker-pulse-gold 2.4s infinite cubic-bezier(0.25, 0.8, 0.25, 1);
+  animation-delay: 0s;
+}
+
+.custom-flag-marker-container.is-active .ring-2 {
+  animation: marker-pulse-gold 2.4s infinite cubic-bezier(0.25, 0.8, 0.25, 1);
+  animation-delay: 0.8s;
+}
+
+.custom-flag-marker-container.is-active .ring-3 {
+  animation: marker-pulse-gold 2.4s infinite cubic-bezier(0.25, 0.8, 0.25, 1);
+  animation-delay: 1.6s;
+}
+
+.custom-flag-image {
+  width: 40px;
+  height: 28px;
+  border-radius: 4px;
+  border: 2px solid var(--c-accent);
+  box-shadow: var(--gradient-glow), 0 4px 16px rgba(0, 0, 0, 0.5);
+  object-fit: cover;
+  background-color: transparent;
+  transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), border-color 0.3s ease;
+  z-index: 2;
+}
+
+.custom-flag-marker-container:hover .custom-flag-image {
+  transform: scale(1.2) translateY(-4px);
+  border-color: var(--c-accent-hover);
+  box-shadow: 0 0 16px var(--c-accent), 0 8px 24px rgba(0, 0, 0, 0.7);
+}
+
+.custom-flag-marker-container.is-active .custom-flag-image {
+  transform: scale(1.2) translateY(-3px);
+  border-color: #f7df8b;
+  box-shadow: 0 0 24px rgba(247, 223, 139, 0.8), 0 8px 20px rgba(0, 0, 0, 0.7);
+}
+
+/* Light theme overrides for active/hover states of the flag image */
+[data-theme='light'] .custom-flag-marker-container:hover .custom-flag-image {
+  border-color: var(--c-accent-hover) !important;
+  box-shadow: 0 0 16px rgba(37, 99, 235, 0.25), 0 8px 24px rgba(15, 23, 42, 0.08) !important;
+}
+
+[data-theme='light'] .custom-flag-marker-container.is-active .custom-flag-image {
+  border-color: #2563eb !important;
+  box-shadow: 0 0 24px rgba(37, 99, 235, 0.4), 0 8px 20px rgba(15, 23, 42, 0.08) !important;
+}
+
+@keyframes marker-pulse {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1.4);
+    opacity: 0;
+  }
+}
+
+@keyframes marker-pulse-gold {
+  0% {
+    transform: scale(0.95);
+    opacity: 1;
+    border-width: 2px;
+  }
+  50% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+    border-width: 1px;
+  }
+}
+
+/* Floating custom unified control deck */
+.map-control-deck {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  display: flex;
+  flex-direction: column;
+  background: var(--c-surface) !important;
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-float);
+  z-index: 1000;
+  overflow: hidden;
+  width: 44px;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  pointer-events: auto;
+}
+
+.map-control-deck:hover {
+  border-color: var(--c-border-hover);
+  box-shadow: var(--shadow-float), 0 0 25px rgba(212, 175, 55, 0.12);
+}
+
+[data-theme='light'] .map-control-deck {
+  background: #ffffff !important;
+  border-color: rgba(15, 23, 42, 0.08) !important;
+  box-shadow: 0 8px 32px rgba(15, 23, 42, 0.05) !important;
+}
+
+[data-theme='light'] .map-control-deck:hover {
+  border-color: rgba(37, 99, 235, 0.20) !important;
+  box-shadow: 0 12px 40px rgba(37, 99, 235, 0.10) !important;
+}
+
+.deck-btn {
+  width: 42px;
+  height: 42px;
+  border: none;
+  background: transparent !important;
+  color: var(--c-text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+  outline: none;
+  position: relative;
+}
+
+.deck-btn:hover {
+  background: var(--c-glass-bg-hover) !important;
+  color: var(--c-accent-hover) !important;
+}
+
+.deck-btn:active {
+  transform: scale(0.9);
+}
+
+.deck-icon {
+  width: 18px;
+  height: 18px;
+  transition: transform 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+  stroke: currentColor;
+}
+
+/* Specific button interactions */
+.fav-btn.active {
+  color: #ef4444 !important;
+}
+
+.fav-btn.active:hover {
+  color: #f87171 !important;
+}
+
+.theme-btn:hover .deck-icon {
+  transform: rotate(45deg);
+}
+
+.reset-zoom-btn:hover .deck-icon {
+  transform: rotate(90deg);
+}
+
+/* Divider line inside control deck */
+.deck-divider {
+  height: 1px;
+  background: var(--c-border);
+  width: 100%;
+}
+
+[data-theme='light'] .deck-divider {
+  background: rgba(15, 23, 42, 0.08) !important;
+}
+
+/* Floating badge for count inside deck favorites button */
+.deck-fav-badge {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  font-size: 0.65rem;
+  background: var(--c-accent);
+  color: var(--c-text-dark);
+  font-weight: 700;
+  padding: 1px 4px;
+  border-radius: 6px;
+  min-width: 14px;
+  text-align: center;
+  line-height: 1;
+  box-shadow: 0 2px 6px rgba(212, 175, 55, 0.3);
+}
+
+[data-theme='light'] .deck-fav-badge {
+  background: #2563eb !important;
+  color: #ffffff !important;
+  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.2) !important;
+}
+
+/* Target crosshair micro-animations */
+.icon-circle {
+  transition: stroke-dasharray 0.4s ease, stroke 0.4s ease;
+}
+
+.reset-zoom-btn:hover .icon-circle {
+  stroke-dasharray: 4 2;
+  stroke: var(--c-accent-hover);
+}
+
+.icon-line {
+  transition: transform 0.4s ease, stroke 0.4s ease;
+  transform-origin: center;
+}
+
+.reset-zoom-btn:hover .icon-line {
+  stroke: var(--c-accent);
+}
+
+.icon-center {
+  transition: fill 0.4s ease, r 0.4s ease;
+  fill: transparent;
+}
+
+.reset-zoom-btn:hover .icon-center {
+  fill: var(--c-accent);
+  r: 4px;
+}
+
+/* Light Theme details for reset camera crosshair */
+[data-theme='light'] .deck-btn {
+  color: #475569 !important;
+}
+
+[data-theme='light'] .deck-btn:hover {
+  background: rgba(37, 99, 235, 0.06) !important;
+  color: #2563eb !important;
+}
+
+[data-theme='light'] .fav-btn.active {
+  color: #ef4444 !important;
+}
+
+[data-theme='light'] .reset-zoom-btn:hover .icon-circle {
+  stroke: #2563eb !important;
+}
+
+[data-theme='light'] .reset-zoom-btn:hover .icon-line {
+  stroke: #2563eb !important;
+}
+
+[data-theme='light'] .reset-zoom-btn:hover .icon-center {
+  fill: #2563eb !important;
+}
+

@@ -1,0 +1,484 @@
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  /* Fundo e Superfícies */
+  --c-bg: #080504;                       /* Carbon Mahogany: Mogno quase preto absoluto */
+  --c-surface: rgba(18, 12, 10, 0.75);   /* Smoked Amber Glass: Base dos painéis flutuantes */
+  --c-surface-base: rgba(18, 12, 10, 0.75);
+  --c-surface-hover: rgba(28, 20, 16, 0.90);/* Rich Chestnut Glass: Estado focado/hover */
+  
+  /* Sistema de Vidro (Glassmorphic Elements) */
+  --c-glass-bg: rgba(255, 255, 255, 0.03);  /* Vidro ultrafino */
+  --c-glass-bg-hover: rgba(255, 255, 255, 0.07);
+  --c-border: rgba(212, 175, 55, 0.18);     /* Soft Gold Foil Border: Linhas finas de latão */
+  --c-border-hover: rgba(240, 207, 101, 0.40);/* Glowing Gold Border: Hover dinâmico */
+  
+  /* Tons Dourados Metálicos */
+  --c-accent: #d4af37;
+  --c-accent-hover: #f0cf65;
+  --c-gold-solid: #d4af37;                  /* Ouro de 24k metálico */
+  --c-gold-bright: #f0cf65;                 /* Champagne Gold: Brilho reflexivo superior */
+  --c-gold-dark: #8c6a2b;                   /* Antique Bronze: Ouro envelhecido metálico */
+  --gradient-accent: linear-gradient(135deg, #f0cf65 0%, #d4af37 50%, #8c6a2b 100%);
+  --gradient-accent-hover: linear-gradient(135deg, #f7df8b 0%, #e5c158 50%, #a67f33 100%);
+  
+  /* Tipografia */
+  --c-text: #fbf9f6;                        /* Alabaster Silk: Alta legibilidade */
+  --c-text-primary: #fbf9f6;
+  --c-text-muted: #bdae9e;                  /* Warm Parchment: Metadados e legendas */
+  --c-text-dark: #120e0c;                   /* Contrabaixo para botões brilhantes */
+  
+  --f-heading: 'Lora', Georgia, serif;
+  --f-body: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+  
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  
+  --shadow-base: 0 12px 40px rgba(0, 0, 0, 0.5);
+  --shadow-float: 0 28px 72px rgba(0, 0, 0, 0.7);
+  --glass-blur: blur(20px);
+
+  /* Helper variables for clean dark/light transitions */
+  --leaflet-map-bg: #080504;
+  --c-input-bg: rgba(255, 255, 255, 0.03);
+  --c-input-focus-bg: rgba(255, 255, 255, 0.06);
+  --c-dropdown-bg: rgba(18, 12, 10, 0.96);
+  --c-btn-text: #000;
+  --c-orb-color: rgba(212, 175, 55, 0.10);
+  --c-orb-color-secondary: rgba(140, 106, 43, 0.03);
+  --gradient-glow: 0 0 24px rgba(212, 175, 55, 0.25);
+  --c-orb-primary: rgba(212, 175, 55, 0.10);
+  --c-orb-secondary: rgba(140, 106, 43, 0.03);
+  --c-scrollbar: rgba(212, 175, 55, 0.2);
+  --c-scrollbar-hover: rgba(212, 175, 55, 0.5);
+}
+
+[data-theme='light'] {
+  /* Fundo e Superfícies Aprimoradas */
+  --c-bg: #f8fafc;                       /* Slate 50: Off-white azulado limpo */
+  --c-surface: #ffffff;                  /* Branco puro para painéis e cards */
+  --c-surface-base: #ffffff;
+  --c-surface-hover: #f1f5f9;            /* Slate 100 sutil */
+  
+  /* Sistema de Borda de Alto Contraste */
+  --c-border: rgba(15, 23, 42, 0.08);     /* Slate 900 com opacidade ultrabaixa */
+  --c-border-hover: rgba(15, 23, 42, 0.16);/* Foco nítido nas bordas */
+  
+  /* Inputs e Dropdowns (Alta Visibilidade) */
+  --c-input-bg: #ffffff;
+  --c-input-focus-bg: #ffffff;
+  --c-dropdown-bg: #ffffff;
+  
+  /* Tons Azuis e Cobalto Modernos */
+  --c-accent: #2563eb;                      /* Cobalt Blue vibrante */
+  --c-accent-hover: #1d4ed8;                /* Deep Cobalt */
+  --c-gold-solid: #2563eb;                  
+  --c-gold-bright: #3b82f6;                 
+  --c-gold-dark: #1e40af;                   
+  --gradient-accent: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%); /* Gradiente azul profissional */
+  --gradient-accent-hover: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+  
+  /* Tipografia */
+  --c-text: #0f172a;                        /* Slate 900: Contraste máximo de 19:1 */
+  --c-text-primary: #0f172a;                
+  --c-text-muted: #475569;                  /* Slate 600: Descrições limpas */
+  --c-text-dark: #ffffff;                   /* Texto branco em botões escuros */
+  
+  /* Orbes Luminosos Minimalistas (Sem Aspecto de Sujeira) */
+  --c-orb-primary: rgba(59, 130, 246, 0.03);
+  --c-orb-secondary: rgba(99, 102, 241, 0.01);
+  --c-orb-color: rgba(59, 130, 246, 0.03);
+  --c-orb-color-secondary: rgba(99, 102, 241, 0.01);
+  --gradient-glow: 0 0 20px rgba(37, 99, 235, 0.12);
+  
+  /* Sombra de Sustentação Reforçada */
+  --shadow-base: 0 8px 24px rgba(15, 23, 42, 0.04);
+  --shadow-float: 0 20px 48px rgba(15, 23, 42, 0.06);
+  --glass-blur: blur(20px);
+  --leaflet-map-bg: #f1f5f9;
+  --c-btn-text: #ffffff;
+  --c-scrollbar: rgba(37, 99, 235, 0.15);
+  --c-scrollbar-hover: rgba(37, 99, 235, 0.35);
+}
+
+/* Ajuste das orbes luminosas para criar uma névoa azulada leve no tema claro */
+[data-theme='light'] .glow-orb {
+  mix-blend-mode: normal !important;
+  opacity: 0.8 !important;
+  filter: blur(100px) !important;
+  background: radial-gradient(
+    circle, 
+    var(--c-orb-primary) 0%, 
+    var(--c-orb-secondary) 60%, 
+    transparent 100%
+  ) !important;
+}
+
+/* Correção de legibilidade de botões com texto preto sobre fundo escuro */
+[data-theme='light'] .clear-filters-btn {
+  background: #0f172a !important;
+  color: #ffffff !important;
+  border: 1px solid #0f172a !important;
+}
+
+[data-theme='light'] .clear-filters-btn:hover {
+  background: #1e40af !important;
+  border-color: #1e40af !important;
+  color: #ffffff !important;
+}
+
+/* Corretivo para os popups e controles de zoom do Leaflet no tema claro */
+[data-theme='light'] .leaflet-popup-content-wrapper {
+  background: #ffffff !important;
+  border: 1px solid rgba(15, 23, 42, 0.08) !important;
+  box-shadow: 0 12px 36px rgba(15, 23, 42, 0.06) !important;
+}
+
+[data-theme='light'] .leaflet-popup-tip {
+  background: #ffffff !important;
+  border-top: 1px solid rgba(15, 23, 42, 0.08) !important;
+  border-left: 1px solid rgba(15, 23, 42, 0.08) !important;
+}
+
+[data-theme='light'] .leaflet-popup-close-button {
+  color: #475569 !important;
+}
+
+[data-theme='light'] .leaflet-popup-close-button:hover {
+  color: #2563eb !important;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--f-body);
+  background-color: var(--c-bg);
+  color: var(--c-text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden;
+  font-weight: 300;
+  font-size: clamp(0.9rem, 2vw, 1rem);
+  transition: background-color 0.5s ease, color 0.5s ease, border-color 0.5s ease, box-shadow 0.5s ease;
+}
+
+h1, h2, h3, h4 { 
+  font-family: var(--f-heading); 
+  font-weight: 700;
+  background: var(--gradient-accent);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.02em;
+}
+h1 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: clamp(8px, 1.5vw, 12px); }
+h2 { font-size: clamp(1.3rem, 2.5vw, 1.6rem); }
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--c-scrollbar); border-radius: var(--radius-sm); }
+::-webkit-scrollbar-thumb:hover { background: var(--c-scrollbar-hover); }
+
+/* Light Theme Scrollbars */
+[data-theme='light'] ::-webkit-scrollbar-track {
+  background: transparent;
+}
+[data-theme='light'] ::-webkit-scrollbar-thumb {
+  background: var(--c-scrollbar);
+  border-radius: var(--radius-sm);
+}
+[data-theme='light'] ::-webkit-scrollbar-thumb:hover {
+  background: var(--c-scrollbar-hover);
+}
+[data-theme='light'] {
+  scrollbar-color: var(--c-scrollbar) transparent;
+  scrollbar-width: thin;
+}
+
+
+/* ==========================================================================
+   PREMIUM DARK THEME VISUAL UPGRADES (GLASS, NOISE & GOLD GLOW)
+   ========================================================================== */
+
+/* 1. Global Subtle Body Noise for Tactile Finish */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999; /* Overlay everything very subtly to unify colors */
+  opacity: 0.015; /* Extremely subtle global grain */
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* 2. Glassmorphic Panels Overlay (Noise and Glow Upgrades) */
+.sidebar-floating,
+.bottom-floating-panel,
+.book-card,
+.book-detail-links-section,
+.suggestions-dropdown {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Ensure child contents stay on top of the background glows and noise */
+.sidebar-floating > *,
+.bottom-floating-panel > *,
+.book-card > *,
+.book-detail-links-section > *,
+.suggestions-dropdown > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* Glass panel premium noise filter overlay */
+.sidebar-floating::after,
+.bottom-floating-panel::after,
+.book-card::after,
+.book-detail-links-section::after,
+.suggestions-dropdown::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  border-radius: inherit;
+  opacity: 0.03; /* Frost glass noise density */
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='panelNoise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23panelNoise)'/%3E%3C/svg%3E");
+}
+
+/* Premium amber/gold glowing radial gradients inside main glass panels */
+.sidebar-floating::before,
+.bottom-floating-panel::before,
+.suggestions-dropdown::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    circle at 50% 0%, 
+    rgba(212, 175, 55, 0.12) 0%, 
+    rgba(229, 169, 59, 0.04) 40%, 
+    transparent 75%
+  );
+  transition: opacity 0.5s ease;
+}
+
+/* 3. Elevate Floating Glow Orbs with richer Amber/Gold gradients */
+.glow-orb {
+  background: radial-gradient(
+    circle, 
+    rgba(212, 175, 55, 0.12) 0%, 
+    rgba(229, 169, 59, 0.06) 30%, 
+    rgba(140, 106, 43, 0.02) 60%, 
+    transparent 80%
+  ) !important;
+  filter: blur(60px) !important;
+  opacity: 0.85;
+}
+
+/* 4. Subtle technical grid enhancements */
+.app::before {
+  background-image: 
+    linear-gradient(rgba(212, 175, 55, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(212, 175, 55, 0.02) 1px, transparent 1px) !important;
+  background-size: 60px 60px !important;
+}
+
+/* ==========================================================================
+   EDITORIAL LIGHT THEME OVERRIDES (HIGH CONTRAST & TYPOGRAPHY)
+   ========================================================================== */
+
+[data-theme='light'] h1,
+[data-theme='light'] h2,
+[data-theme='light'] h3,
+[data-theme='light'] h4,
+[data-theme='light'] .book-detail-title,
+[data-theme='light'] .popup-name,
+[data-theme='light'] .book-list-header h3,
+[data-theme='light'] .welcome-card h3,
+[data-theme='light'] .country-list-header h3,
+[data-theme='light'] .book-card-title,
+[data-theme='light'] .favorites-tab-header h3,
+[data-theme='light'] .favorites-empty-state h4 {
+  background: none !important;
+  -webkit-background-clip: initial !important;
+  -webkit-text-fill-color: #0f172a !important;
+  background-clip: initial !important;
+  color: #0f172a !important;
+  font-family: var(--f-heading) !important;
+}
+
+/* Estrelas de Classificação (Rating Stars) */
+[data-theme='light'] .rating-stars {
+  background: none !important;
+  -webkit-background-clip: initial !important;
+  -webkit-text-fill-color: #2563eb !important; /* Azul cobalto moderno */
+  background-clip: initial !important;
+  color: #2563eb !important;
+}
+
+/* Links e Botões de Ação na Ficha Técnica */
+[data-theme='light'] .book-detail-link-btn.amazon-link {
+  background: #0f172a !important;
+  color: #ffffff !important;
+  border: 1px solid #0f172a !important;
+  font-weight: 700 !important;
+}
+[data-theme='light'] .book-detail-link-btn.amazon-link:hover {
+  background: #1e40af !important;
+  border-color: #1e40af !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 20px rgba(37, 99, 235, 0.2) !important;
+}
+
+[data-theme='light'] .book-detail-link-btn.mec-link {
+  background: #0f766e !important; /* Teal escuro para contraste no fundo claro */
+  color: #ffffff !important;
+  border: 1px solid #0f766e !important;
+  font-weight: 700 !important;
+}
+[data-theme='light'] .book-detail-link-btn.mec-link:hover {
+  background: #0d9488 !important;
+  border-color: #0d9488 !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 20px rgba(13, 148, 136, 0.2) !important;
+}
+
+[data-theme='light'] .book-detail-link-btn.openlibrary-link {
+  background: #ffffff !important;
+  border: 1px solid #cbd5e1 !important;
+  color: #0f172a !important;
+  font-weight: 700 !important;
+}
+[data-theme='light'] .book-detail-link-btn.openlibrary-link:hover {
+  background: #f8fafc !important;
+  color: #2563eb !important;
+  border-color: #2563eb !important;
+  box-shadow: 0 0 20px rgba(37, 99, 235, 0.1) !important;
+}
+
+/* Navegação da Sidebar (Tabs) */
+[data-theme='light'] .tab-btn:hover {
+  color: #0f172a !important;
+  background: rgba(15, 23, 42, 0.03) !important;
+}
+[data-theme='light'] .tab-btn.active {
+  color: #2563eb !important;
+  border-bottom-color: #2563eb !important;
+  background: rgba(37, 99, 235, 0.04) !important;
+  text-shadow: 0 0 8px rgba(37, 99, 235, 0.1) !important;
+}
+[data-theme='light'] .favorites-badge {
+  background: #2563eb !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 8px rgba(37, 99, 235, 0.2) !important;
+}
+
+/* Botão Flutuante de Favoritos nos Cards */
+[data-theme='light'] .favorite-btn {
+  background: rgba(255, 255, 255, 0.9) !important;
+  border-color: rgba(15, 23, 42, 0.08) !important;
+}
+[data-theme='light'] .favorite-btn:hover {
+  background: #f1f5f9 !important;
+  border-color: #2563eb !important;
+  box-shadow: 0 0 10px rgba(37, 99, 235, 0.15) !important;
+}
+[data-theme='light'] .favorite-btn.active {
+  background: rgba(37, 99, 235, 0.06) !important;
+  border-color: #2563eb !important;
+  box-shadow: 0 0 12px rgba(37, 99, 235, 0.25) !important;
+}
+[data-theme='light'] .favorite-btn svg {
+  stroke: #0f172a !important;
+}
+[data-theme='light'] .favorite-btn.active svg {
+  fill: #2563eb !important;
+  stroke: #2563eb !important;
+  filter: drop-shadow(0 0 2px rgba(37, 99, 235, 0.3)) !important;
+}
+
+/* Barra de Busca */
+[data-theme='light'] .search-bar input {
+  color: #0f172a !important;
+  border-color: rgba(15, 23, 42, 0.08) !important;
+  background: #ffffff !important;
+}
+[data-theme='light'] .search-bar input:focus {
+  border-color: #2563eb !important;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.1) !important;
+}
+[data-theme='light'] .search-bar button {
+  color: #ffffff !important;
+}
+
+/* Marcadores de Bandeiras no Mapa e Anéis Pulsantes */
+[data-theme='light'] .custom-flag-marker-container.is-active .pulse-ring {
+  border-color: #2563eb !important;
+  box-shadow: 0 0 14px rgba(37, 99, 235, 0.4) !important;
+}
+[data-theme='light'] .pulse-ring {
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 6px rgba(59, 130, 246, 0.2) !important;
+}
+[data-theme='light'] .custom-flag-image {
+  border-color: #2563eb !important;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06), 0 2px 8px rgba(0, 0, 0, 0.05) !important;
+}
+[data-theme='light'] .custom-flag-marker-container:hover .custom-flag-image {
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 16px rgba(37, 99, 235, 0.3), 0 8px 24px rgba(0, 0, 0, 0.08) !important;
+}
+[data-theme='light'] .custom-flag-marker-container.is-active .custom-flag-image {
+  border-color: #0f172a !important;
+  box-shadow: 0 0 24px rgba(37, 99, 235, 0.4), 0 8px 20px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Light Theme Glass & Container Adjustments */
+[data-theme='light'] .sidebar-floating::before,
+[data-theme='light'] .bottom-floating-panel::before,
+[data-theme='light'] .suggestions-dropdown::before {
+  background: radial-gradient(
+    circle at 50% 0%, 
+    rgba(37, 99, 235, 0.05) 0%, 
+    rgba(37, 99, 235, 0.01) 50%, 
+    transparent 80%
+  ) !important;
+}
+
+[data-theme='light'] .sidebar-tabs {
+  background: rgba(15, 23, 42, 0.02) !important;
+  border-bottom-color: rgba(15, 23, 42, 0.05) !important;
+}
+
+[data-theme='light'] .recent-searches {
+  background: rgba(255, 255, 255, 0.45) !important;
+  border-color: rgba(15, 23, 42, 0.06) !important;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03) !important;
+}
+
+[data-theme='light'] .recent-search-tag-btn {
+  background: rgba(255, 255, 255, 0.6) !important;
+  border-color: rgba(37, 99, 235, 0.15) !important;
+  color: var(--c-text-muted) !important;
+}
+
+[data-theme='light'] .recent-search-tag-btn:hover {
+  background: rgba(37, 99, 235, 0.05) !important;
+  border-color: var(--c-accent) !important;
+  color: var(--c-accent) !important;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.1) !important;
+}
+
+[data-theme='light'] .recent-search-tag-btn::before {
+  background: var(--gradient-accent) !important;
+}
+
+
+

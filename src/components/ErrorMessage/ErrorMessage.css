@@ -1,0 +1,96 @@
+.error-message {
+  display: flex; 
+  align-items: flex-start; 
+  gap: 16px; 
+  padding: 16px 20px; 
+  border-radius: var(--radius-sm) var(--radius-md) var(--radius-md) var(--radius-sm); 
+  font-size: 0.95rem; 
+  line-height: 1.5;
+}
+.error-message.error { 
+  background: rgba(230, 57, 70, 0.05); 
+  border: 1px solid rgba(230, 57, 70, 0.1);
+  border-left: 4px solid #E63946; 
+  color: #C1121F; 
+}
+@media (prefers-color-scheme: dark) {
+  .error-message.error { 
+    background: rgba(255, 74, 74, 0.08); 
+    border-left: 4px solid #ff4a4a; 
+    color: #ffb3b3; 
+    border: none;
+  }
+}
+.error-message.warning { 
+  background: rgba(140, 94, 53, 0.05); 
+  border: 1px solid rgba(140, 94, 53, 0.1);
+  border-left: 4px solid var(--c-accent); 
+  color: var(--c-accent-hover); 
+}
+@media (prefers-color-scheme: dark) {
+  .error-message.warning { 
+    background: rgba(212, 175, 55, 0.08); 
+    border: none;
+  }
+}
+.error-message.warning-warning { 
+  background: rgba(221, 107, 32, 0.05); 
+  border: 1px solid rgba(221, 107, 32, 0.1);
+  border-left: 4px solid #dd6b20; 
+  color: #d97706; 
+}
+@media (prefers-color-scheme: dark) {
+  .error-message.warning-warning { 
+    background: rgba(221, 107, 32, 0.08); 
+    border-left: 4px solid #dd6b20; 
+    color: #ffb077;
+    border: none;
+  }
+}
+.error-message.info { 
+  background: var(--c-surface-hover); 
+  border-left: 4px solid var(--c-text-muted); 
+  color: var(--c-text); 
+}
+
+/* Light mode theme overrides for Error, Warning and Warning-Warning banners */
+[data-theme='light'] .error-message.error {
+  background: #fff5f5;
+  border: 1px solid #feb2b2;
+  border-left: 4px solid #e53e3e;
+  color: #9b2c2c;
+}
+
+[data-theme='light'] .error-message.warning {
+  background: #fffdf5;
+  border: 1px solid #fef08a;
+  border-left: 4px solid #d97706;
+  color: #78350f;
+}
+
+[data-theme='light'] .error-message.warning-warning {
+  background: #fffaf0;
+  border: 1px solid #fbd38d;
+  border-left: 4px solid #dd6b20;
+  color: #9c4221;
+}
+.error-message-icon { 
+  font-size: 20px; 
+  margin-top: 2px; 
+}
+.error-message-text { 
+  flex: 1; 
+}
+.error-message-dismiss { 
+  background: none; 
+  border: none; 
+  color: inherit; 
+  opacity: 0.5; 
+  cursor: pointer; 
+  font-size: 20px; 
+  padding: 0; 
+  transition: opacity 0.3s ease; 
+}
+.error-message-dismiss:hover { 
+  opacity: 1; 
+}
